@@ -4,96 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حمّل تطبيق One Academy</title>
-<meta name="description" content="حمّل تطبيق One Academy من App Store أو Google Play">
+<meta name="description" content="حمّل تطبيق One Academy من App Store أو Google Play أو AppGallery">
 <style>
-  :root{--bg:#0f1220;--card:#181c2e;--fg:#f4f5fa;--muted:#a7acc4;--accent:#ffb020;--btn:#ffffff;--btnfg:#111;}
+  :root{--bg:#0f1220;--card:#181c2e;--fg:#f4f5fa;--muted:#a7acc4;--accent:#ffb020;--btn:#ffffff;--btnfg:#111;--line:#3a4060}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);
+  html,body{margin:0}
+  body{min-height:100vh;background:var(--bg);color:var(--fg);
        font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
-       display:flex;align-items:center;justify-content:center;padding:24px 16px}
+       display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
   .card{width:100%;max-width:420px;background:var(--card);border-radius:20px;padding:28px 20px;text-align:center}
   h1{margin:0 0 6px;font-size:24px}
   p{margin:0 0 20px;color:var(--muted);line-height:1.7;font-size:15px}
   .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
        padding:15px 16px;margin:0 0 12px;border-radius:14px;background:var(--btn);color:var(--btnfg);
-       font-size:17px;font-weight:700;text-decoration:none}
-  .btn.alt{background:transparent;color:var(--fg);border:1.5px solid #3a4060;font-weight:600}
-  .tip{display:none;margin-top:8px;padding:14px;border-radius:12px;background:#2a2410;color:#ffe3a3;
-       font-size:14px;line-height:1.8;text-align:right}
-  .tip b{color:var(--accent)}
+       font-size:17px;font-weight:700;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+  .btn.alt{background:transparent;color:var(--fg);border:1.5px solid var(--line);font-weight:600}
   svg{width:22px;height:22px;flex:none}
+  [hidden]{display:none!important}
+
+  /* Inside TikTok: the only way out is the ⋯ menu, so the page points at it. */
+  body.inapp{justify-content:flex-start;padding-top:0}
+  .pointer{width:100%;max-width:420px;display:flex;justify-content:space-between;padding:6px 8px 10px;
+           color:var(--accent);font-size:30px;line-height:1;font-weight:700}
+  .pointer span{display:inline-flex;flex-direction:column;align-items:center;animation:bob 1.1s ease-in-out infinite}
+  .pointer small{font-size:22px;letter-spacing:2px;margin-top:2px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @media (prefers-reduced-motion:reduce){.pointer span{animation:none}}
+  .steps{list-style:none;margin:0 0 20px;padding:0;text-align:right}
+  .steps li{display:flex;gap:12px;align-items:center;padding:14px;margin:0 0 10px;border-radius:14px;
+            background:#22273d;font-size:17px;line-height:1.6}
+  .steps .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#111;
+            display:flex;align-items:center;justify-content:center;font-weight:800}
+  .dots{display:inline-block;padding:0 8px;border-radius:8px;background:#fff;color:#111;font-weight:800;letter-spacing:2px}
+  .hl{color:var(--accent);font-weight:700}
+  .small{font-size:14px;margin:4px 0 0}
+  .status{color:var(--muted);font-size:15px;margin:0 0 18px}
 </style>
 </head>
 <body>
+
+<div class="pointer" id="pointer" hidden aria-hidden="true">
+  <span>↑<small>⋯</small></span><span>↑<small>⋯</small></span>
+</div>
+
 <main class="card">
   <h1>تطبيق One Academy</h1>
-  <p>اختار جهازك وحمّل التطبيق</p>
 
-  <a id="ios" class="btn" href="https://apps.apple.com/app/id6443903021" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
-    App Store (آيفون)
-  </a>
+  <!-- Shown inside TikTok (and other in-app browsers) -->
+  <section id="inapp" hidden>
+    <p>تيك توك مش بيفتح المتجر من جواه.<br>خطوتين بس عشان تحمّل التطبيق:</p>
+    <ol class="steps">
+      <li><span class="n">1</span><span>اضغط على <span class="dots">⋯</span> اللي فوق</span></li>
+      <li><span class="n">2</span><span>اختار <span class="hl">«فتح في المتصفح»</span><br><small style="color:var(--muted)">Open in browser</small></span></li>
+    </ol>
+    <p class="small">المتجر هيفتح لوحده بعدها.</p>
+    <button id="copy" class="btn alt" type="button" style="margin-top:14px">انسخ الرابط</button>
+  </section>
 
-  <a id="android" class="btn" href="https://play.google.com/store/apps/details?id=com.OneAcademy.course" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.1 11.3 2.8 2.8-12.4 7c-.4.2-.8.3-1.1.2l10.7-10zm0-2.2L4 .9c.3-.1.7 0 1.1.2l12.4 7-2.8 2.8zm4.1-1.7 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-3-3 3-2.7z"/></svg>
-    Google Play (أندرويد)
-  </a>
+  <!-- Shown in a real browser -->
+  <section id="stores">
+    <p id="status" class="status" hidden>بيفتح المتجر…</p>
+    <p id="choose">اختار جهازك وحمّل التطبيق</p>
 
-  <a id="huawei" class="btn" href="https://appgallery.huawei.com/app/C109461909" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm2.2 4.2a.8.8 0 0 0-.8.8 4.6 4.6 0 0 0 9.2 0 .8.8 0 0 0-1.6 0 3 3 0 0 1-6 0 .8.8 0 0 0-.8-.8z"/></svg>
-    AppGallery (هواوي)
-  </a>
-
-  <a id="browser" class="btn alt" href="#" style="display:none">افتح الصفحة في المتصفح</a>
-
-  <div id="tip" class="tip"></div>
+    <a id="ios" class="btn" href="https://apps.apple.com/app/id6443903021">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+      App Store (آيفون)
+    </a>
+    <a id="android" class="btn" href="https://play.google.com/store/apps/details?id=com.OneAcademy.course">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.1 11.3 2.8 2.8-12.4 7c-.4.2-.8.3-1.1.2l10.7-10zm0-2.2L4 .9c.3-.1.7 0 1.1.2l12.4 7-2.8 2.8zm4.1-1.7 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-3-3 3-2.7z"/></svg>
+      Google Play (أندرويد)
+    </a>
+    <a id="huawei" class="btn" href="https://appgallery.huawei.com/app/C109461909">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm2.2 4.2a.8.8 0 0 0-.8.8 4.6 4.6 0 0 0 9.2 0 .8.8 0 0 0-1.6 0 3 3 0 0 1-6 0 .8.8 0 0 0-.8-.8z"/></svg>
+      AppGallery (هواوي)
+    </a>
+  </section>
 </main>
 
 <script>
-  var PKG = "com.OneAcademy.course";
-  var PLAY = "https://play.google.com/store/apps/details?id=" + PKG;
+  // The academy's own OneLink: in a real browser it already sends each phone to its store.
+  var ONELINK = "https://onelink.to/3b53u7";
   var ua = navigator.userAgent || "";
+  var params = new URLSearchParams(location.search);
+  var preview = params.get("preview");            // ?preview=tiktok shows the in-app view on any device
+
   var isAndroid = /android/i.test(ua);
   var isIOS = /iphone|ipad|ipod/i.test(ua);
-  var inApp = /musical_ly|BytedanceWebview|trill|TikTok|Instagram|FBAN|FBAV|Snapchat/i.test(ua)
-              || (isAndroid && /;\s*wv\)/.test(ua));
-  var tip = document.getElementById("tip");
-  var browserBtn = document.getElementById("browser");
-
-  var GALLERY = "https://appgallery.huawei.com/app/C109461909";
-  // Huawei phones often hide the brand from the user agent, so Android shows both stores
-  // and only the order changes.
+  var isMobile = isAndroid || isIOS;
   var isHuawei = /huawei|honor|harmonyos|hmscore|huaweibrowser|\b(ane|ana|els|noh|lio|vog|jny|jef|cdy|mar|stk|ine|dub|yal|mrx|ock|bal|ntn|dco|lna|alt|tet|ado)-[a-z]{1,3}\d/i.test(ua);
 
-  if (isAndroid) {
-    // Hand each store page to Android itself, so TikTok's in-app browser is not the one opening it.
-    var playBtn = document.getElementById("android");
-    var galleryBtn = document.getElementById("huawei");
-    playBtn.href =
-      "intent://details?id=" + PKG + "#Intent;scheme=market;package=com.android.vending;" +
-      "S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
-    galleryBtn.href =
-      "intent://details?id=" + PKG + "#Intent;scheme=appmarket;package=com.huawei.appmarket;" +
-      "S.browser_fallback_url=" + encodeURIComponent(GALLERY) + ";end";
-    if (isHuawei) playBtn.parentNode.insertBefore(galleryBtn, playBtn);
-    document.getElementById("ios").style.display = "none";
-    if (inApp) {
-      var here = location.href.replace(/^https?:\/\//, "");
-      // Huawei phones without Google services may not have Chrome: let Android pick the browser.
-      browserBtn.href = "intent://" + here + "#Intent;scheme=https;" +
-        (isHuawei ? "" : "package=com.android.chrome;") +
-        "S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
-      browserBtn.style.display = "flex";
+  function inAppBrowser(){
+    if (/musical_ly|BytedanceWebview|trill|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Twitter|WhatsApp/i.test(ua)) return true;
+    if (isAndroid) return /;\s*wv\)/.test(ua);
+    if (isIOS) return !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) && ua.indexOf("Version/") < 0;
+    return false;
+  }
+  var inApp = preview === "tiktok" || inAppBrowser();
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  if (inApp) {
+    document.body.classList.add("inapp");
+    $("pointer").hidden = false;
+    $("inapp").hidden = false;
+    $("stores").hidden = true;
+
+    $("copy").addEventListener("click", function(){
+      var url = location.origin + location.pathname;
+      var done = function(){ $("copy").textContent = "اتنسخ ✓ الصقه في المتصفح"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var t = document.createElement("textarea");
+        t.value = url; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+    });
+  } else {
+    // Show only this phone's store (all three on a computer).
+    if (isIOS) { $("android").hidden = true; $("huawei").hidden = true; }
+    if (isAndroid) {
+      $("ios").hidden = true;
+      if (isHuawei) $("android").parentNode.insertBefore($("huawei"), $("android"));
     }
-  } else if (isIOS) {
-    document.getElementById("android").style.display = "none";
-    document.getElementById("huawei").style.display = "none";
-    if (inApp) {
-      browserBtn.href = "x-safari-" + location.href;
-      browserBtn.textContent = "افتح في Safari";
-      browserBtn.style.display = "flex";
-      tip.innerHTML = "لو الزرار مفتحش: اضغط <b>⋯</b> فوق على اليمين واختار <b>افتح في المتصفح</b>، وبعدين اضغط App Store.";
-      tip.style.display = "block";
+
+    // In a real phone browser, go to the store straight away, once per visit,
+    // so coming back from the store shows the buttons instead of looping.
+    var KEY = "oa_store_opened";
+    var opened = false;
+    try { opened = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+    if (isMobile && !opened && preview !== "browser") {
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      $("status").hidden = false;
+      $("choose").textContent = "لو المتجر مفتحش، اختار من هنا";
+      setTimeout(function(){ location.replace(ONELINK); }, 400);
     }
   }
 </script>
