@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حمّل تطبيق One Academy</title>
+<meta name="description" content="حمّل تطبيق One Academy من App Store أو Google Play">
+<style>
+  :root{--bg:#0f1220;--card:#181c2e;--fg:#f4f5fa;--muted:#a7acc4;--accent:#ffb020;--btn:#ffffff;--btnfg:#111;}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);
+       font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+       display:flex;align-items:center;justify-content:center;padding:24px 16px}
+  .card{width:100%;max-width:420px;background:var(--card);border-radius:20px;padding:28px 20px;text-align:center}
+  h1{margin:0 0 6px;font-size:24px}
+  p{margin:0 0 20px;color:var(--muted);line-height:1.7;font-size:15px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+       padding:15px 16px;margin:0 0 12px;border-radius:14px;background:var(--btn);color:var(--btnfg);
+       font-size:17px;font-weight:700;text-decoration:none}
+  .btn.alt{background:transparent;color:var(--fg);border:1.5px solid #3a4060;font-weight:600}
+  .tip{display:none;margin-top:8px;padding:14px;border-radius:12px;background:#2a2410;color:#ffe3a3;
+       font-size:14px;line-height:1.8;text-align:right}
+  .tip b{color:var(--accent)}
+  svg{width:22px;height:22px;flex:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>تطبيق One Academy</h1>
+  <p>اختار جهازك وحمّل التطبيق</p>
+
+  <a id="ios" class="btn" href="https://apps.apple.com/app/id6443903021" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+    App Store (آيفون)
+  </a>
+
+  <a id="android" class="btn" href="https://play.google.com/store/apps/details?id=com.OneAcademy.course" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.1 11.3 2.8 2.8-12.4 7c-.4.2-.8.3-1.1.2l10.7-10zm0-2.2L4 .9c.3-.1.7 0 1.1.2l12.4 7-2.8 2.8zm4.1-1.7 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-3-3 3-2.7z"/></svg>
+    Google Play (أندرويد)
+  </a>
+
+  <a id="browser" class="btn alt" href="#" style="display:none">افتح الصفحة في المتصفح</a>
+
+  <div id="tip" class="tip"></div>
+</main>
+
+<script>
+  var PKG = "com.OneAcademy.course";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + PKG;
+  var ua = navigator.userAgent || "";
+  var isAndroid = /android/i.test(ua);
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+  var inApp = /musical_ly|BytedanceWebview|trill|TikTok|Instagram|FBAN|FBAV|Snapchat/i.test(ua)
+              || (isAndroid && /;\s*wv\)/.test(ua));
+  var tip = document.getElementById("tip");
+  var browserBtn = document.getElementById("browser");
+
+  if (isAndroid) {
+    // Hand the store page to Android itself, so TikTok's in-app browser is not the one opening it.
+    document.getElementById("android").href =
+      "intent://details?id=" + PKG + "#Intent;scheme=market;package=com.android.vending;" +
+      "S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+    document.getElementById("ios").style.display = "none";
+    if (inApp) {
+      var here = location.href.replace(/^https?:\/\//, "");
+      browserBtn.href = "intent://" + here + "#Intent;scheme=https;package=com.android.chrome;end";
+      browserBtn.style.display = "flex";
+    }
+  } else if (isIOS) {
+    document.getElementById("android").style.display = "none";
+    if (inApp) {
+      browserBtn.href = "x-safari-" + location.href;
+      browserBtn.textContent = "افتح في Safari";
+      browserBtn.style.display = "flex";
+      tip.innerHTML = "لو الزرار مفتحش: اضغط <b>⋯</b> فوق على اليمين واختار <b>افتح في المتصفح</b>، وبعدين اضغط App Store.";
+      tip.style.display = "block";
+    }
+  }
+</script>
+</body>
+</html>
